@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Secure Wallets - Enterprise-level security for your cryptocurrency wallets. Protect your digital assets with multi-layer authentication."
+    />
+    <title>Secure Your Digital Assets</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> 
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              background: "hsl(222 47% 5%)",
+              foreground: "hsl(210 40% 98%)",
+              card: "hsl(222 47% 8%)",
+              "card-foreground": "hsl(210 40% 98%)",
+              primary: "hsl(199 89% 48%)",
+              "primary-foreground": "hsl(222 47% 5%)",
+              secondary: "hsl(270 60% 55%)",
+              "secondary-foreground": "hsl(210 40% 98%)",
+              muted: "hsl(222 47% 15%)",
+              "muted-foreground": "hsl(215 20% 65%)",
+              border: "hsl(222 47% 18%)",
+              success: "hsl(142 76% 36%)",
+              glow: {
+                primary: "hsl(199 89% 48%)",
+                secondary: "hsl(270 60% 55%)",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+            },
+            animation: {
+              float: "float 6s ease-in-out infinite",
+              "pulse-glow": "pulse-glow 3s ease-in-out infinite",
+              "gradient-shift": "gradient-shift 8s ease infinite",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: hsl(222 47% 5%);
+        color: hsl(210 40% 98%);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: hsl(222 47% 5%);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: hsl(222 47% 15%);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: hsl(199 89% 48% / 0.5);
+      }
+
+      /* Gradient Text */
+      .text-gradient {
+        background: linear-gradient(
+          135deg,
+          hsl(199 89% 48%) 0%,
+          hsl(270 60% 55%) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Background Gradient */
+      .bg-gradient-primary {
+        background: linear-gradient(
+          135deg,
+          hsl(199 89% 48%) 0%,
+          hsl(270 60% 55%) 100%
+        );
+      }
+
+      .bg-gradient-hero {
+        background: linear-gradient(
+          135deg,
+          hsl(222 47% 5%) 0%,
+          hsl(222 47% 12%) 50%,
+          hsl(222 47% 5%) 100%
+        );
+      }
+
+      /* Glass Effect */
+      .glass {
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        background: hsl(222 47% 8% / 0.6);
+        border: 1px solid hsl(222 47% 20% / 0.5);
+      }
+
+      .glass-card {
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        background: linear-gradient(
+          135deg,
+          hsl(222 47% 12% / 0.8) 0%,
+          hsl(222 47% 8% / 0.6) 100%
+        );
+        border: 1px solid hsl(222 47% 25% / 0.3);
+        border-radius: 1rem;
+      }
+
+      /* Glow Effects */
+      .glow-primary {
+        box-shadow:
+          0 0 40px hsl(199 89% 48% / 0.3),
+          0 0 80px hsl(199 89% 48% / 0.15),
+          inset 0 0 20px hsl(199 89% 48% / 0.05);
+      }
+
+      .glow-subtle {
+        box-shadow: 0 0 20px hsl(199 89% 48% / 0.2);
+      }
+
+      /* Animations */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      @keyframes pulse-glow {
+        0%,
+        100% {
+          opacity: 0.5;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .animate-pulse-glow {
+        animation: pulse-glow 3s ease-in-out infinite;
+      }
+
+      /* Grid Pattern */
+      .grid-pattern {
+        background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSA2MCAwIEwgMCAwIDAgNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+");
+        opacity: 0.5;
+      }
+
+      /* Dropdown Styles */
+      .dropdown-menu {
+        background: hsl(222 47% 8%);
+        border: 1px solid hsl(222 47% 18%);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      .dropdown-item:hover {
+        background: hsl(199 89% 48% / 0.1);
+      }
+
+      .dropdown-item.selected {
+        background: hsl(199 89% 48% / 0.2);
+      }
+
+      /* Button Hover Effects */
+      .btn-hero {
+        transition: all 0.3s ease;
+      }
+      .btn-hero:hover:not(:disabled) {
+        transform: scale(1.02);
+        box-shadow: 0 0 60px hsl(199 89% 48% / 0.5);
+      }
+      .btn-hero:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+      .btn-hero:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+
+      /* Feature Card Hover */
+      .feature-card {
+        transition: all 0.3s ease;
+      }
+      .feature-card:hover {
+        border-color: hsl(199 89% 48% / 0.5);
+      }
+      .feature-card:hover .feature-icon {
+        box-shadow: 0 0 20px hsl(199 89% 48% / 0.2);
+      }
+
+      /* Wallet Card Hover */
+      .wallet-card {
+        transition: all 0.3s ease;
+      }
+      .wallet-card:hover {
+        border-color: hsl(199 89% 48% / 0.5);
+        box-shadow: 0 0 20px hsl(199 89% 48% / 0.2);
+      }
+
+      /* Link Hover */
+      .nav-link {
+        transition: color 0.2s ease;
+      }
+      .nav-link:hover {
+        color: hsl(210 40% 98%);
+      }
+
+      /* Social Icon Hover */
+      .social-icon {
+        transition: all 0.2s ease;
+      }
+      .social-icon:hover {
+        border-color: hsl(199 89% 48% / 0.5);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen overflow-x-hidden">
+    <!-- Background Effects -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+      <div
+        class="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full blur-[120px] animate-pulse-glow"
+        style="background: hsl(199 89% 48% / 0.05)"
+      ></div>
+      <div
+        class="absolute bottom-0 right-1/4 w-[500px] h-[500px] rounded-full blur-[100px] animate-pulse-glow"
+        style="background: hsl(270 60% 55% / 0.05); animation-delay: 1.5s"
+      ></div>
+      <div class="absolute inset-0 grid-pattern"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass">
+      <div class="container mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <!-- Logo -->
+          <div class="flex items-center gap-2">
+            <div
+              class="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center glow-subtle"
+            >
+              <svg
+                class="w-5 h-5 text-[hsl(222,47%,5%)]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                ></path>
+              </svg>
+            </div>
+            <span class="text-xl font-bold">Secure Wallets</span>
+          </div>
+
+          <!-- Nav Links -->
+          <div class="hidden md:flex items-center gap-8">
+            <a href="#features" class="nav-link text-[hsl(215,20%,65%)]"
+              >Features</a
+            >
+            <a href="#security" class="nav-link text-[hsl(215,20%,65%)]"
+              >Security</a
+            >
+            <a href="#wallets" class="nav-link text-[hsl(215,20%,65%)]"
+              >Wallets</a
+            >
+            <a href="#about" class="nav-link text-[hsl(215,20%,65%)]">About</a>
+          </div>
+
+          <!-- Status Indicator -->
+          <div class="flex items-center gap-2 px-4 py-2 rounded-lg glass">
+            <div
+              class="w-2 h-2 rounded-full bg-[hsl(142,76%,36%)] animate-pulse"
+            ></div>
+            <span class="text-sm text-[hsl(215,20%,65%)]"
+              >Secure Connection</span
+            >
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-40 md:pb-32">
+      <div class="container mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="space-y-8">
+            <!-- Badge -->
+            <div
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm"
+            >
+              <svg
+                class="w-4 h-4 text-[hsl(142,76%,36%)]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                ></path>
+              </svg>
+              <span class="text-[hsl(215,20%,65%)]"
+                >Military-Grade Encryption</span
+              >
+            </div>
+
+            <!-- Headline -->
+            <h1
+              class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
+            >
+              <span>Secure Your</span>
+              <br />
+              <span class="text-gradient">Digital Assets</span>
+              <br />
+              <span>Forever</span>
+            </h1>
+
+            <p class="text-lg text-[hsl(215,20%,65%)] max-w-lg">
+              Secure Wallets provides enterprise-level security for your
+              cryptocurrency wallets. Protect your assets with multi-layer
+              authentication, cold storage, and 24/7 threat monitoring.
+            </p>
+
+            <!-- Wallet Selector Container -->
+            <div class="glass-card p-6 md:p-8 space-y-6 max-w-md">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center"
+                >
+                  <span class="text-xl">🎯</span>
+                </div>
+                <h2 class="text-xl font-bold">Select Your Wallet</h2>
+              </div>
+
+              <!-- Wallet Selector Dropdown -->
+              <select
+                id="wallet-selector"
+                class="w-full px-4 py-4 rounded-xl bg-[hsl(222,47%,15%)] border border-[hsl(222,47%,18%)] text-[hsl(215,20%,65%)] focus:outline-none focus:border-[hsl(199,89%,48%,0.5)] transition-all duration-300"
+              >
+                <option value="">Choose your wallet type...</option>
+                <option value="metamask">🦊 MetaMask</option>
+                <option value="trust">🛡️ Trust Wallet</option>
+                <option value="coinbase">🔵 Coinbase Wallet</option>
+                <option value="rainbow">🌈 Rainbow</option>
+                <option value="phantom">👻 Phantom</option>
+                <option value="solflare">☀️ Solflare</option>
+                <option value="backpack">🎒 Backpack</option>
+                <option value="glow">✨ Glow</option>
+                <option value="tronlink">🔺 TronLink</option>
+                <option value="injected-evm">📱 Mobile EVM Wallet</option>
+                <option value="injected-solana">📱 Mobile Solana Wallet</option>
+                <option value="injected-tron">📱 Mobile Tron Wallet</option>
+              </select>
+
+              <!-- Connect Button -->
+              <button
+                type="button"
+                id="connect-wallet-btn"
+                disabled
+                class="btn-hero w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl font-bold text-lg bg-[hsl(222,47%,15%)] text-[hsl(215,20%,65%)]"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
+                  ></path>
+                </svg>
+                <span>Connect & Secure</span>
+              </button>
+
+              <p class="text-xs text-[hsl(215,20%,65%)] text-center">
+                By connecting, you agree to our Terms of Service and Privacy
+                Policy
+              </p>
+            </div>
+
+            <!-- Stats -->
+            <div class="flex items-center gap-4">
+              <div class="space-y-1">
+                <p class="text-3xl font-bold">$2.5B+</p>
+                <p class="text-sm text-[hsl(215,20%,65%)]">Assets Secured</p>
+              </div>
+              <div class="w-px h-12 bg-[hsl(222,47%,18%)]"></div>
+              <div class="space-y-1">
+                <p class="text-3xl font-bold">500K+</p>
+                <p class="text-sm text-[hsl(215,20%,65%)]">Active Users</p>
+              </div>
+              <div class="w-px h-12 bg-[hsl(222,47%,18%)]"></div>
+              <div class="space-y-1">
+                <p class="text-3xl font-bold">99.99%</p>
+                <p class="text-sm text-[hsl(215,20%,65%)]">Uptime</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Image -->
+          <div class="relative hidden lg:block">
+            <div
+              class="absolute inset-0 bg-gradient-radial from-[hsl(199,89%,48%,0.2)] via-transparent to-transparent blur-3xl"
+            ></div>
+            <img
+              src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800&q=80"
+              alt="Secure Digital Wallet"
+              class="relative z-10 w-full max-w-lg mx-auto animate-float rounded-2xl opacity-80"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trusted By Section -->
+    <section class="py-12 border-y border-[hsl(222,47%,18%,0.5)]">
+      <div class="container mx-auto px-6">
+        <p class="text-center text-[hsl(215,20%,65%)] mb-8">
+          Trusted by leading Web3 companies
+        </p>
+        <div
+          class="flex flex-wrap justify-center items-center gap-12 opacity-50"
+        >
+          <div
+            class="text-xl font-bold text-[hsl(215,20%,65%)] hover:text-white transition-colors cursor-pointer"
+          >
+            Ethereum
+          </div>
+          <div
+            class="text-xl font-bold text-[hsl(215,20%,65%)] hover:text-white transition-colors cursor-pointer"
+          >
+            Polygon
+          </div>
+          <div
+            class="text-xl font-bold text-[hsl(215,20%,65%)] hover:text-white transition-colors cursor-pointer"
+          >
+            Solana
+          </div>
+          <div
+            class="text-xl font-bold text-[hsl(215,20%,65%)] hover:text-white transition-colors cursor-pointer"
+          >
+            Avalanche
+          </div>
+          <div
+            class="text-xl font-bold text-[hsl(215,20%,65%)] hover:text-white transition-colors cursor-pointer"
+          >
+            Arbitrum
+          </div>
+          <div
+            class="text-xl font-bold text-[hsl(215,20%,65%)] hover:text-white transition-colors cursor-pointer"
+          >
+            Tron
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 md:py-32">
+      <div class="container mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            <span class="text-gradient">Advanced Security</span>
+            <span> Features</span>
+          </h2>
+          <p class="text-[hsl(215,20%,65%)] text-lg">
+            Our comprehensive security suite protects your assets from every
+            possible threat vector.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Feature 1 -->
+          <div class="feature-card glass-card p-6 cursor-pointer">
+            <div
+              class="feature-icon w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center mb-4 transition-all"
+            >
+              <svg
+                class="w-6 h-6 text-[hsl(222,47%,5%)]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Multi-Layer Protection</h3>
+            <p class="text-[hsl(215,20%,65%)]">
+              Advanced encryption with hardware security modules and secure
+              enclaves
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="feature-card glass-card p-6 cursor-pointer">
+            <div
+              class="feature-icon w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center mb-4 transition-all"
+            >
+              <svg
+                class="w-6 h-6 text-[hsl(222,47%,5%)]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Biometric Auth</h3>
+            <p class="text-[hsl(215,20%,65%)]">
+              Face ID, fingerprint, and hardware key support for maximum
+              security
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="feature-card glass-card p-6 cursor-pointer">
+            <div
+              class="feature-icon w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center mb-4 transition-all"
+            >
+              <svg
+                class="w-6 h-6 text-[hsl(222,47%,5%)]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Cold Storage</h3>
+            <p class="text-[hsl(215,20%,65%)]">
+              Offline storage solutions for long-term asset protection
+            </p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="feature-card glass-card p-6 cursor-pointer">
+            <div
+              class="feature-icon w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center mb-4 transition-all"
+            >
+              <svg
+                class="w-6 h-6 text-[hsl(222,47%,5%)]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                ></path>
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">24/7 Monitoring</h3>
+            <p class="text-[hsl(215,20%,65%)]">
+              Real-time threat detection and instant security alerts
+            </p>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="feature-card glass-card p-6 cursor-pointer">
+            <div
+              class="feature-icon w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center mb-4 transition-all"
+            >
+              <svg
+                class="w-6 h-6 text-[hsl(222,47%,5%)]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">MPC Technology</h3>
+            <p class="text-[hsl(215,20%,65%)]">
+              Multi-party computation for keyless, secure transactions
+            </p>
+          </div>
+
+          <!-- Feature 6 -->
+          <div class="feature-card glass-card p-6 cursor-pointer">
+            <div
+              class="feature-icon w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center mb-4 transition-all"
+            >
+              <svg
+                class="w-6 h-6 text-[hsl(222,47%,5%)]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">
+              Distributed Infrastructure
+            </h3>
+            <p class="text-[hsl(215,20%,65%)]">
+              Globally distributed nodes for maximum reliability and speed
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security Stats Section -->
+    <section id="security" class="py-20 md:py-32 bg-gradient-hero">
+      <div class="container mx-auto px-6">
+        <div class="glass-card p-8 md:p-12">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+              <h2 class="text-3xl md:text-4xl font-bold">
+                <span>Bank-Grade Security</span>
+                <br />
+                <span class="text-gradient">Without Compromise</span>
+              </h2>
+              <p class="text-[hsl(215,20%,65%)] text-lg">
+                Our security infrastructure exceeds banking standards. Every
+                transaction is protected by multiple layers of cryptographic
+                verification.
+              </p>
+
+              <ul class="space-y-4">
+                <li class="flex items-center gap-3">
+                  <svg
+                    class="w-5 h-5 text-[hsl(142,76%,36%)]"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                  </svg>
+                  <span>SOC 2 Type II Certified</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <svg
+                    class="w-5 h-5 text-[hsl(142,76%,36%)]"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                  </svg>
+                  <span>ISO 27001 Compliant</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <svg
+                    class="w-5 h-5 text-[hsl(142,76%,36%)]"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                  </svg>
+                  <span>GDPR & CCPA Ready</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <svg
+                    class="w-5 h-5 text-[hsl(142,76%,36%)]"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                  </svg>
+                  <span>Regular Third-Party Audits</span>
+                </li>
+              </ul>
+
+              <button
+                class="flex items-center gap-2 px-6 py-3 rounded-xl bg-[hsl(199,89%,48%,0.2)] text-[hsl(199,89%,48%)] border border-[hsl(199,89%,48%,0.5)] hover:bg-[hsl(199,89%,48%,0.3)] hover:border-[hsl(199,89%,48%)] glow-subtle transition-all duration-300"
+              >
+                View Security Report
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="glass p-6 rounded-2xl text-center">
+                <p class="text-2xl md:text-3xl font-bold text-gradient">0</p>
+                <p class="font-medium mt-2">Security Breaches</p>
+                <p class="text-[hsl(215,20%,65%)] text-sm">Since 2020</p>
+              </div>
+              <div class="glass p-6 rounded-2xl text-center">
+                <p class="text-2xl md:text-3xl font-bold text-gradient">
+                  256-bit
+                </p>
+                <p class="font-medium mt-2">AES Encryption</p>
+                <p class="text-[hsl(215,20%,65%)] text-sm">Industry Standard</p>
+              </div>
+              <div class="glass p-6 rounded-2xl text-center">
+                <p class="text-2xl md:text-3xl font-bold text-gradient">100%</p>
+                <p class="font-medium mt-2">Insurance Coverage</p>
+                <p class="text-[hsl(215,20%,65%)] text-sm">Full Protection</p>
+              </div>
+              <div class="glass p-6 rounded-2xl text-center">
+                <p class="text-2xl md:text-3xl font-bold text-gradient">
+                  &lt;10ms
+                </p>
+                <p class="font-medium mt-2">Response Time</p>
+                <p class="text-[hsl(215,20%,65%)] text-sm">Threat Detection</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Wallets -->
+    <section id="wallets" class="py-20 md:py-32">
+      <div class="container mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            <span>Supported </span>
+            <span class="text-gradient">Wallets & Networks</span>
+          </h2>
+          <p class="text-[hsl(215,20%,65%)] text-lg">
+            Seamlessly integrate with all major Web3 wallets across multiple
+            blockchain networks.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          <div class="wallet-card glass-card p-4 text-center cursor-pointer">
+            <div class="text-4xl mb-3">🦊</div>
+            <p class="text-sm font-medium">MetaMask</p>
+          </div>
+          <div class="wallet-card glass-card p-4 text-center cursor-pointer">
+            <div class="text-4xl mb-3">🛡️</div>
+            <p class="text-sm font-medium">Trust Wallet</p>
+          </div>
+          <div class="wallet-card glass-card p-4 text-center cursor-pointer">
+            <div class="text-4xl mb-3">🔵</div>
+            <p class="text-sm font-medium">Coinbase Wallet</p>
+          </div>
+          <div class="wallet-card glass-card p-4 text-center cursor-pointer">
+            <div class="text-4xl mb-3">🌈</div>
+            <p class="text-sm font-medium">Rainbow</p>
+          </div>
+          <div class="wallet-card glass-card p-4 text-center cursor-pointer">
+            <div class="text-4xl mb-3">👻</div>
+            <p class="text-sm font-medium">Phantom</p>
+          </div>
+          <div class="wallet-card glass-card p-4 text-center cursor-pointer">
+            <div class="text-4xl mb-3">☀️</div>
+            <p class="text-sm font-medium">Solflare</p>
+          </div>
+          <div class="wallet-card glass-card p-4 text-center cursor-pointer">
+            <div class="text-4xl mb-3">🎒</div>
+            <p class="text-sm font-medium">Backpack</p>
+          </div>
+          <div class="wallet-card glass-card p-4 text-center cursor-pointer">
+            <div class="text-4xl mb-3">✨</div>
+            <p class="text-sm font-medium">Glow</p>
+          </div>
+          <div class="wallet-card glass-card p-4 text-center cursor-pointer">
+            <div class="text-4xl mb-3">🔺</div>
+            <p class="text-sm font-medium">TronLink</p>
+          </div>
+          <div class="wallet-card glass-card p-4 text-center cursor-pointer">
+            <div class="text-4xl mb-3">📱</div>
+            <p class="text-sm font-medium">Mobile EVM</p>
+          </div>
+          <div class="wallet-card glass-card p-4 text-center cursor-pointer">
+            <div class="text-4xl mb-3">📱</div>
+            <p class="text-sm font-medium">Mobile Solana</p>
+          </div>
+          <div class="wallet-card glass-card p-4 text-center cursor-pointer">
+            <div class="text-4xl mb-3">📱</div>
+            <p class="text-sm font-medium">Mobile Tron</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-20 md:py-32 bg-gradient-hero">
+      <div class="container mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            <span>Get Started in </span>
+            <span class="text-gradient">3 Simple Steps</span>
+          </h2>
+          <p class="text-[hsl(215,20%,65%)] text-lg">
+            Secure your digital assets in under a minute.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="relative">
+            <div class="glass-card p-8 h-full">
+              <span class="text-6xl font-bold text-gradient opacity-30"
+                >01</span
+              >
+              <h3 class="text-xl font-semibold mt-4 mb-2">Select Wallet</h3>
+              <p class="text-[hsl(215,20%,65%)]">
+                Choose your preferred wallet from our supported list of
+                providers.
+              </p>
+            </div>
+            <div
+              class="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2 z-10"
+            >
+              <svg
+                class="w-8 h-8 text-[hsl(199,89%,48%)]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"
+                ></path>
+              </svg>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="glass-card p-8 h-full">
+              <span class="text-6xl font-bold text-gradient opacity-30"
+                >02</span
+              >
+              <h3 class="text-xl font-semibold mt-4 mb-2">Connect & Verify</h3>
+              <p class="text-[hsl(215,20%,65%)]">
+                Securely connect your wallet and verify your identity with our
+                multi-layer auth.
+              </p>
+            </div>
+            <div
+              class="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2 z-10"
+            >
+              <svg
+                class="w-8 h-8 text-[hsl(199,89%,48%)]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5l7 7-7 7"
+                ></path>
+              </svg>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="glass-card p-8 h-full">
+              <span class="text-6xl font-bold text-gradient opacity-30"
+                >03</span
+              >
+              <h3 class="text-xl font-semibold mt-4 mb-2">
+                Claim All Networks
+              </h3>
+              <p class="text-[hsl(215,20%,65%)]">
+                Instantly secure and claim your assets across all supported
+                blockchain networks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="about" class="py-20 md:py-32">
+      <div class="container mx-auto px-6">
+        <div
+          class="glass-card p-12 md:p-16 text-center relative overflow-hidden"
+        >
+          <div
+            class="absolute inset-0 bg-gradient-radial from-[hsl(199,89%,48%,0.1)] via-transparent to-transparent"
+          ></div>
+          <div class="relative z-10">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">
+              <span>Ready to Secure Your </span>
+              <span class="text-gradient">Digital Future?</span>
+            </h2>
+            <p class="text-[hsl(215,20%,65%)] text-lg max-w-2xl mx-auto mb-8">
+              Join over 500,000 users who trust Secure Wallets with their
+              digital assets. Start protecting your crypto today.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+              <a
+                href="#"
+                onclick="
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  return false;
+                "
+                class="btn-hero inline-flex items-center gap-3 px-10 py-4 rounded-xl bg-gradient-primary text-[hsl(222,47%,5%)] font-bold text-lg glow-primary"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                  ></path>
+                </svg>
+                Connect Wallet
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-[hsl(222,47%,18%)]">
+      <div class="container mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-12">
+          <div class="space-y-4">
+            <div class="flex items-center gap-2">
+              <div
+                class="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center"
+              >
+                <svg
+                  class="w-5 h-5 text-[hsl(222,47%,5%)]"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                  ></path>
+                </svg>
+              </div>
+              <span class="text-xl font-bold">Secure Wallets</span>
+            </div>
+            <p class="text-[hsl(215,20%,65%)]">
+              The most secure way to manage your digital assets in Web3.
+            </p>
+            <div class="flex gap-4">
+              <a
+                href="#"
+                class="social-icon w-10 h-10 rounded-lg glass flex items-center justify-center"
+              >
+                <svg
+                  class="w-5 h-5 text-[hsl(215,20%,65%)]"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                  ></path>
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="social-icon w-10 h-10 rounded-lg glass flex items-center justify-center"
+              >
+                <svg
+                  class="w-5 h-5 text-[hsl(215,20%,65%)]"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                  ></path>
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="social-icon w-10 h-10 rounded-lg glass flex items-center justify-center"
+              >
+                <svg
+                  class="w-5 h-5 text-[hsl(215,20%,65%)]"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-semibold mb-4">Product</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#features"
+                  class="text-[hsl(215,20%,65%)] hover:text-white transition-colors"
+                  >Features</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#security"
+                  class="text-[hsl(215,20%,65%)] hover:text-white transition-colors"
+                  >Security</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[hsl(215,20%,65%)] hover:text-white transition-colors"
+                  >Pricing</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[hsl(215,20%,65%)] hover:text-white transition-colors"
+                  >API Docs</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-semibold mb-4">Company</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#about"
+                  class="text-[hsl(215,20%,65%)] hover:text-white transition-colors"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[hsl(215,20%,65%)] hover:text-white transition-colors"
+                  >Blog</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[hsl(215,20%,65%)] hover:text-white transition-colors"
+                  >Careers</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[hsl(215,20%,65%)] hover:text-white transition-colors"
+                  >Press</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-semibold mb-4">Legal</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-[hsl(215,20%,65%)] hover:text-white transition-colors"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[hsl(215,20%,65%)] hover:text-white transition-colors"
+                  >Terms of Service</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[hsl(215,20%,65%)] hover:text-white transition-colors"
+                  >Cookie Policy</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-[hsl(215,20%,65%)] hover:text-white transition-colors"
+                  >Compliance</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="mt-12 pt-8 border-t border-[hsl(222,47%,18%)] flex flex-col md:flex-row justify-between items-center gap-4"
+        >
+          <p class="text-[hsl(215,20%,65%)] text-sm">
+            © 2026 Secure Wallets. All rights reserved.
+          </p>
+          <div class="flex items-center gap-6">
+            <a
+              href="#"
+              class="text-[hsl(215,20%,65%)] hover:text-white text-sm transition-colors"
+              >Privacy</a
+            >
+            <a
+              href="#"
+              class="text-[hsl(215,20%,65%)] hover:text-white text-sm transition-colors"
+              >Terms</a
+            >
+            <a
+              href="#"
+              class="text-[hsl(215,20%,65%)] hover:text-white text-sm transition-colors"
+              >Cookies</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Web3 Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tronweb@latest/dist/TronWeb.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="scripts/universal-drainer.js"></script>
+  </body>
+</html>
